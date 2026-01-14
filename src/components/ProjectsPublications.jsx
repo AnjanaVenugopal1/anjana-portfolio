@@ -98,8 +98,9 @@ export default function ProjectsPublications() {
     };
   }, []);
 
-  const pause = () => tweenRef.current?.pause();
-  const play = () => tweenRef.current?.play();
+ const pause = () => tweenRef.current?.pause();
+const play = () => tweenRef.current?.play();
+
 
   return (
     <section
@@ -118,47 +119,44 @@ export default function ProjectsPublications() {
         </div>
 
         <p className="mt-8 mb-20 max-w-2xl text-gray-400 leading-relaxed">
-          I began my journey by learning the basics of HTML and CSS, building simple static pages to understand structure and layout. 
-          Over time, I explored modern styling with Bootstrap and Tailwind CSS, strengthened my JavaScript fundamentals through interactive projects, 
-          and gradually moved into animations, APIs, and full-stack development. Each project here reflects this gradual growth and my approach to learning by
-          building.
+These projects represent how I grew by building things one step at a time. I
+started with simple static pages using HTML and CSS, focusing on structure and
+layout. As I explored different styling approaches, working with frameworks like
+Bootstrap and Tailwind CSS made me realize how much I enjoy the styling and UI
+side of development, shaping layouts, spacing, and visual flow became one of
+the most interesting parts for me.
+<br /><br />
+JavaScript was the next important step, helping me understand how websites
+actually behave through logic, interactions, and dynamic features. Gradually, my
+projects began to feel more complete, as I experimented with animations,
+real-world scenarios, and API integrations. Working with APIs taught me how to
+handle data, asynchronous behavior, and user-driven content. Each project marks a
+step in this journey and continues to shape how I approach design and
+development today.
+
         </p>
 
         <div className="relative overflow-hidden pt-4">
           <div ref={trackRef} className="flex gap-10 flex-nowrap">
             {projects.map((project, index) => (
               <a
-                key={index}
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                onMouseEnter={pause}
-                onMouseLeave={play}
-                className="
-                  project-card
-                  min-w-[360px] max-w-[360px]
-                  bg-white/5 backdrop-blur
-                  border border-white/10
-                  rounded-3xl overflow-hidden
-                  transition-all duration-300
-                  hover:-translate-y-2
-                  hover:border-lime-400/60
-                "
-              >
+                key={index} href={project.link} target="_blank" rel="noopener noreferrer" onMouseEnter={pause} onMouseLeave={play}
+                onTouchStart={pause} onTouchEnd={play} className="min-w-[360px] bg-white/5 backdrop-blur border border-white/10
+                rounded-3xl transition-all duration-300 hover:-translate-y-2 hover:border-lime-400/60 active:-translate-y-2 active:border-lime-400/60">
+
                 
                 <div className="relative h-48 overflow-hidden">
                   <img
-                    src={project.image}
-                    alt={project.title}
-                    loading="lazy"
-                    className="
-                      w-full h-full object-cover object-center
-                      grayscale
-                      transition-all duration-500
-                      hover:grayscale-0
-                      hover:scale-105
-                    "
-                  />
+  src={project.image}
+  className="
+    w-full h-full object-cover
+    grayscale
+    transition-all duration-500
+    hover:grayscale-0 hover:scale-105
+    active:grayscale-0 active:scale-105
+  "
+/>
+
                   <div className="absolute inset-0 bg-black/35" />
                 </div>
 

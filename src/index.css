@@ -35,3 +35,12 @@ h1, h2, h3 {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+
+@media (hover: none) {
+  .group:active *,
+  .group:focus-within * {
+    transition: all 0.3s ease;
+  }
+}
+

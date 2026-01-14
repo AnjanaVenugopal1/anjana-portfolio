@@ -1,27 +1,30 @@
+"use client";
+
 import { useEffect, useState } from "react";
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const sections = [
+    ["Home", "home"],
+    ["About", "about"],
+    ["Practical Experience", "practical"],
+    ["Education", "education"],
+    ["Research", "research"],
+    ["Projects", "projects"],
+    ["Skills", "skills"],
+    ["Contact", "contact"],
+  ];
 
   useEffect(() => {
-    const sectionIds = [
-      "home",
-      "about",
-      "practical",
-      "education",
-      "research",
-      "projects",
-      "skills",
-      "contact",
-    ];
-
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 120;
 
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sectionIds[i]);
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i][1]);
         if (section && scrollPosition >= section.offsetTop) {
-          setActiveSection(sectionIds[i]);
+          setActiveSection(sections[i][1]);
           break;
         }
       }
@@ -29,40 +32,34 @@ export default function Navbar() {
 
     window.addEventListener("scroll", handleScroll);
     handleScroll();
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <nav className="fixed top-0 left-0 z-50 w-full bg-[#0a0a0a]/90 backdrop-blur-md border-b border-white/10">
-      <div className="w-full px-8 py-4 flex items-center">
-    
-        <a href="#home">
-           <div className="flex items-center gap-3 group"/>
-  <img
-    src="/projects/av-logo.jpg"
-    alt="AV Logo"
-    className="
-      w-15 h-15
-      object-contain
-      transition-transform duration-300
-      group-hover:scale-105
-    "
-  />
- 
-</a>
+    <nav className="fixed top-0 left-0 z-50 w-full bg-black border-b border-white/10">
+      <div className="flex items-center h-16 px-6">
 
+       
+        <a
+          href="#home"
+          className="
+            relative flex items-center
+            transition-all duration-300
+            hover:scale-105
+            hover:drop-shadow-[0_0_20px_rgba(163,230,53,0.45)]
+          "
+        >
+          <img
+            src="/projects/av_logo4.png"
+            alt="AV Logo"
+            className="w-16 h-16 object-contain"
+          />
+        </a>
 
+       
         <ul className="hidden md:flex ml-auto gap-10 text-sm font-medium">
-          {[
-            ["Home", "home"],
-            ["About", "about"],
-            ["Practical Experience", "practical"],
-            ["Education", "education"],
-            ["Research", "research"],
-            ["Projects", "projects"],
-            ["Skills", "skills"],
-            ["Contact", "contact"],
-          ].map(([label, id]) => (
+          {sections.map(([label, id]) => (
             <li key={id}>
               <a
                 href={`#${id}`}
@@ -90,9 +87,42 @@ export default function Navbar() {
         </ul>
 
         
-        <button className="ml-auto md:hidden text-lime-400 text-2xl">
-          ☰
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="ml-auto md:hidden text-lime-400 text-2xl"
+        >
+          {menuOpen ? "✕" : "☰"}
         </button>
+      </div>
+
+     
+      <div
+        className={`
+          md:hidden overflow-hidden
+          transition-all duration-300
+          ${menuOpen ? "max-h-[500px]" : "max-h-0"}
+        `}
+      >
+        <ul className="flex flex-col px-6 pb-6 gap-5 text-sm">
+          {sections.map(([label, id]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                onClick={() => setMenuOpen(false)}
+                className={`
+                  block transition-colors duration-300
+                  ${
+                    activeSection === id
+                      ? "text-lime-400"
+                      : "text-gray-400 hover:text-lime-300"
+                  }
+                `}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </nav>
   );
